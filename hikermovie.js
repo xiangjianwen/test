@@ -337,7 +337,10 @@ function hikhmerj() {
 
             for (var i = 0; i < clst.length; i++) {
                 //分类链接
-                if (/tkznp|ak1080|tegouys|gfvod|lekkan/.test(spl)) {
+                if (/provide\/vod/.test(spl)) {
+                    //TVBox API 资源站
+                    var url = spl.replace(/\/+$/, '') + '?ac=list&t=' + clsu[i] + '&pg=fypage';
+                } else if (/tkznp|ak1080|tegouys|gfvod|lekkan/.test(spl)) {
                     var url = spl + '/vodtype/' + clsu[i] + '-fypage.html';
                 } else if (/ysgc|3443|jukankan/.test(spl)) {
                     var url = spl + '/vodtype/' + clsu[i] + '-fypage.html' + ';get;utf-8;{User-Agent@.js:MOBILE_UA&&accept@text/html}';
@@ -1073,7 +1076,10 @@ function clsrule() {
     } else {
         refreshX5WebView("");
         //取分类片单列表
-        if (/kunyu77|tyun77/.test(MY_URL)) {
+        if (/provide\/vod/.test(MY_URL) && /^\s*\{/.test(html)) {
+            //TVBox API 资源站
+            var list = JSON.parse(html).list;
+        } else if (/kunyu77|tyun77/.test(MY_URL)) {
             var list = JSON.parse(html).data.list;
         } else if (/md5key|aowu/.test(MY_URL)) {
             var list = JSON.parse(html).list;
@@ -1152,7 +1158,10 @@ function clsrule() {
         for (var i = 0; i < list.length; i++) {
             //图片
             try {
-                if (/auete|haozhansou|wwgz|bdys|xlys|jingpinyugan/.test(MY_URL)) {
+                if (/provide\/vod/.test(MY_URL)) {
+                    //TVBox API 资源站
+                    var img = list[i].vod_pic;
+                } else if (/auete|haozhansou|wwgz|bdys|xlys|jingpinyugan/.test(MY_URL)) {
                     var img = pdfh(list[i], 'img&&src||data-echo');
                 } else if (/kunyu77|tyun77/.test(MY_URL)) {
                     var img = list[i].videoCover;
@@ -1174,7 +1183,10 @@ function clsrule() {
 
             //描述
             try {
-                if (/class="jidi"|class="hdinfo"|class="qr"/.test(list[i])) {
+                if (/provide\/vod/.test(MY_URL)) {
+                    //TVBox API 资源站
+                    var desc = list[i].vod_remarks;
+                } else if (/class="jidi"|class="hdinfo"|class="qr"/.test(list[i])) {
                     var desc = pdfh(list[i], '.jidi||.hdinfo||.qr&&Text');
                 } else if (/jingpinyugan/.test(MY_URL) && /class="r"/.test(list[i])) {
                     var desc = pdfh(list[i], '.r&&Text');
@@ -1196,7 +1208,10 @@ function clsrule() {
             } catch (e) {}
 
             //标题
-            if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi|renrenmi|bdys|xlys/.test(MY_URL)) {
+            if (/provide\/vod/.test(MY_URL)) {
+                //TVBox API 资源站
+                var title = list[i].vod_name;
+            } else if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi|renrenmi|bdys|xlys/.test(MY_URL)) {
                 var title = pdfh(list[i], "h3&&Text");
             } else if (/kunyu77|tyun77/.test(MY_URL)) {
                 var title = list[i].title;
@@ -1221,7 +1236,10 @@ function clsrule() {
             }
 
             //链接
-            if (/kunyu77|tyun77/.test(MY_URL)) {
+            if (/provide\/vod/.test(MY_URL)) {
+                //TVBox API 资源站
+                var url = 'hiker://empty$$$' + MY_URL.split('?')[0].replace(/\/+$/, '') + '$$$' + list[i].vod_id;
+            } else if (/kunyu77|tyun77/.test(MY_URL)) {
                 //var url = 'http://api.kunyu77.com/api.php/provide/videoPlaylist?ids=' + list[i].id;
                 var url = 'hiker://empty##' + spl + '/api.php/provide##' + list[i].id;
             } else if (/md5key|aowu/.test(MY_URL)) {
@@ -1417,6 +1435,9 @@ function hiksearch() {
             url = url + '/index.php/vod/search/page/fypage/wd/' + spl[2] + '.html';
         } else if (/gztrip169|erica953/.test(url)) {
             url = url + '/68sc/' + spl[2] + '-------------.html';
+        } else if (/provide\/vod/.test(url)) {
+            //TVBox API 资源站
+            url = url.replace(/\/+$/, '') + '?ac=detail&wd=' + spl[2] + '&pg=fypage';
         }
     });
     //代码开始
@@ -1859,7 +1880,10 @@ function hiksearch() {
 function ssjiex() {
     //取搜索结果列表
     try {
-        if (/<rss/.test(html) && /<generator>/.test(html)) {
+        if (/provide\/vod/.test(MY_URL) && /^\s*\{/.test(html)) {
+            //TVBox API 资源站
+            var list = JSON.parse(html).list;
+        } else if (/<rss/.test(html) && /<generator>/.test(html)) {
             var list = pdfa(html, "rss&&item");
         }
         //suggest
@@ -1977,7 +2001,10 @@ function ssjiex() {
                 } else {
                     //标题
                     try {
-                        if (/txtHeight/.test(list[i]) && /sTit/.test(list[i])) {
+                        if (/provide\/vod/.test(MY_URL)) {
+                            //TVBox API 资源站
+                            var title = list[i].vod_name;
+                        } else if (/txtHeight/.test(list[i]) && /sTit/.test(list[i])) {
                             var title = pdfh(list[i], '.sTit&&Text');
                         } else if (/img/.test(list[i]) && /alt/.test(list[i]) && !/<!-- <img/.test(list[i])) {
                             var title = pdfh(list[i], 'img[alt]&&alt');
@@ -2004,7 +2031,10 @@ function ssjiex() {
 
                     //图片
                     try {
-                        if (/kunyu77|tyun77/.test(spl)) {
+                        if (/provide\/vod/.test(MY_URL)) {
+                            //TVBox API 资源站
+                            var img = list[i].vod_pic;
+                        } else if (/kunyu77|tyun77/.test(spl)) {
                             var img = list[i].videoCover;
                         } else if (/juhuang/.test(spl)) {
                             var img = list[i].vod_pic;
@@ -2025,7 +2055,10 @@ function ssjiex() {
 
                     //状态
                     try {
-                        if (/kunyu77|tyun77/.test(spl)) {
+                        if (/provide\/vod/.test(MY_URL)) {
+                            //TVBox API 资源站
+                            var desc = list[i].vod_remarks;
+                        } else if (/kunyu77|tyun77/.test(spl)) {
                             var desc = list[i].msg;
                         } else if (/jingpinyugan/.test(spl) && /class="r"/.test(list[i])) {
                             var desc = pdfh(list[i], '.r&&Text');
@@ -2058,7 +2091,10 @@ function ssjiex() {
 
                     //链接
                     //if(/bwl87/.test(spl)){var url = spl+'/detail/'+list[i].id+'/';}
-                    if (/kunyu77|tyun77/.test(spl)) {
+                    if (/provide\/vod/.test(MY_URL)) {
+                        //TVBox API 资源站
+                        var url = 'hiker://empty$$$' + MY_URL.split('?')[0].replace(/\/+$/, '') + '$$$' + list[i].vod_id;
+                    } else if (/kunyu77|tyun77/.test(spl)) {
                         //var url = 'http://api.kunyu77.com/api.php/provide/videoPlaylist?ids=' + list[i].id + ';get;utf-8;{User-Agent@Dalvik/2.1.0}';
                         var url = 'hiker://empty##' + spl + '/api.php/provide##' + list[i].id;
                     } else if (/juhuang/.test(spl)) {
@@ -2549,6 +2585,52 @@ function hikseaerji() {
 function omerj() {
     var res = {};
     var d = [];
+
+    //TVBox API 资源站：详情直接出线路和直链
+    if (/^hiker:\/\/empty\$\$\$/.test(MY_URL)) {
+        var ap = MY_URL.split('$$$')[1].replace(/\/+$/, '');
+        var vid = MY_URL.split('$$$')[2];
+        var jd = JSON.parse(fetch(ap + '?ac=detail&ids=' + vid, {
+            headers: {
+                'User-Agent': MOBILE_UA
+            }
+        }));
+        var vd = (jd.list && jd.list[0]) || {};
+        var froms = (vd.vod_play_from || '').split('$$$');
+        var urls = (vd.vod_play_url || '').split('$$$');
+        res.data = [];
+        for (var k = 0; k < urls.length; k++) {
+            var eps = urls[k] ? urls[k].split('#') : [];
+            var has = false;
+            for (var e = 0; e < eps.length; e++) {
+                if (/\.m3u8|\.mp4/.test(eps[e])) has = true;
+            }
+            if (!has) continue;
+            res.data.push({
+                title: (froms[k] || ('线路' + (k + 1))) + ' · ' + eps.length + '集',
+                desc: '线路' + (k + 1),
+                col_type: 'text_1'
+            });
+            for (var e = 0; e < eps.length; e++) {
+                var seg = eps[e].split('$');
+                var link = seg[seg.length - 1] || '';
+                if (!/\.m3u8|\.mp4/.test(link)) continue;
+                res.data.push({
+                    title: seg[0] || ('第' + (e + 1) + '集'),
+                    url: link + '#isVideo=true#',
+                    col_type: 'flex_button'
+                });
+            }
+        }
+        if (!res.data.length) {
+            res.data.push({
+                title: '该影片暂无可用直链',
+                col_type: 'text_center_1'
+            });
+        }
+        setHomeResult(res);
+        return;
+    }
 
     var mpush = [];
     var tpush = [];

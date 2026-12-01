@@ -421,6 +421,10 @@ function hikhmerj() {
                     var url = spl + '/index.php?m=vod-list-id-' + clsu[i] + '-pg-fypage-order--by-time-class-0-year-0-letter--area--lang-.html;get;utf-8;{User-Agent@.js:MOBILE_UA&&Cookie@.js:fetch("hiker://files/rules/xyq/xqyscookie/看一看cookie.txt", {})}'
                 } else if (/bdys|xlys/.test(spl)) {
                     var url = spl + '/s/all/fypage' + clsu[i]
+                } else if (/appmovie/.test(spl)) {
+                    var url = spl + '/index.php/vod/type/id/' + clsu[i] + '/page/fypage.html[firstPage=' + spl + '/index.php/vod/type/id/' + clsu[i] + '.html]';
+                } else if (/gztrip169|erica953/.test(spl)) {
+                    var url = spl + '/68list/' + clsu[i] + '-fypage.html[firstPage=' + spl + '/68list/' + clsu[i] + '.html]';
                 }
 
                 //显示分类
@@ -1409,6 +1413,10 @@ function hiksearch() {
             url = url + '/search/' + spl[2] + '/fypage';
         } else if (/jingpinyugan/.test(url)) {
             url = url + '/search/' + spl[2] + '-fypage.html';
+        } else if (/appmovie/.test(url)) {
+            url = url + '/index.php/vod/search/page/fypage/wd/' + spl[2] + '.html';
+        } else if (/gztrip169|erica953/.test(url)) {
+            url = url + '/68sc/' + spl[2] + '-------------.html';
         }
     });
     //代码开始
@@ -1893,6 +1901,8 @@ function ssjiex() {
             var list = pdfa(html, '#searchList&&li');
         } else if (/searchlilst/.test(html)) {
             var list = pdfa(html, '.searchlilst&&li');
+        } else if (/myui-vodlist/.test(html)) {
+            var list = pdfa(html, '.myui-vodlist&&li:has(a)');
         } else if (/stui-vodlist__media/.test(html)) {
             var list = pdfa(html, '.stui-vodlist__media&&li');
         } else if (/ewave-vodlist__media/.test(html)) {

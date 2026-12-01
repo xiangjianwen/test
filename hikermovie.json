@@ -92,6 +92,20 @@
                     "vodhref": "1&2&3&4&19&20&49",
                     "ico": "http://jingpinyugan.com/favicon.ico",
                     "url": "http://jingpinyugan.com"
+                },
+                {
+                    "title": "APP影院",
+                    "vodtype": "电影&连续剧&综艺&动漫",
+                    "vodhref": "1&2&3&4",
+                    "ico": "https://www.appmovie.art/favicon.ico",
+                    "url": "https://www.appmovie.art"
+                },
+                {
+                    "title": "68影院",
+                    "vodtype": "电影&电视剧&综艺&动漫&短剧",
+                    "vodhref": "dianying&dianshiju&zongyi&dongman&duanju",
+                    "ico": "http://www.gztrip169.com/favicon.ico",
+                    "url": "http://www.gztrip169.com/"
                 }
             ]
         }

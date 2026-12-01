@@ -3517,6 +3517,19 @@ function omlazy() {
             return "toast://请等待加载选集！";
         } else if (srcurl.indexOf("/share/") != -1) {
             return zywyun(srcurl);
+        } else if (/appmovie|gztrip169|erica953/.test(myurl)) {
+            //苹果CMS player_data 内含明文 m3u8 直链，直接取用，避免嗅探失败跳原网页
+            var phtml = fetch(srcurl, {
+                headers: {
+                    "User-Agent": MOBILE_UA,
+                    "Referer": myurl
+                }
+            }).replace(/\\\//g, '/').replace(/&amp;/g, '&');
+            var mm = phtml.match(/https?:\/\/[^"'\s<>]+?\.m3u8[^"'\s<>]*/);
+            if (mm) {
+                return singlepush(mm[0]);
+            }
+            return x5rule(srcurl, srcurl);
         } else if (/wwgz|wuwuabc|aiyy|shigys|v\.t-ui|dadou|kykyy|kanyikanys|oftens|wwys|nkvod|7xdy|80kp|xiaoh/.test(myurl)) {
             //直接网页嗅探
             return x5rule(srcurl, srcurl);

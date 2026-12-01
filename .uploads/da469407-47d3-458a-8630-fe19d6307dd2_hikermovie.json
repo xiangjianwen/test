@@ -20,13 +20,7 @@
                     "ico": "http://www.viptv03.com//logo.png",
                     "url": "http://www.viptv03.com/"
                 },
-                {
-                    "title": "嗷呜动漫",
-                    "vodtype": "新剧&番剧&剧场",
-                    "vodhref": "20&21&22",
-                    "ico": "https://www.aowu.tv/upload/site/20231009-1/223ec5606cf2b1d2e541b3ef930cb79c.png",
-                    "url": "https://www.aowu.tv"
-                },
+
                 {
                     "title": "鸭奈飞",
                     "vodtype": "电影&连续剧&综艺&动漫",
@@ -34,13 +28,7 @@
                     "ico": "https://www.netflixgc.com/upload/mxprocms/20230331-1/1362b3640334c876948d91690f850f80.png",
                     "url": "https://www.netflixgc.com"
                 },
-                {
-                    "title": "骚火影视",
-                    "vodtype": "电影&电视剧&动漫&喜剧&爱情&恐怖&动作&科幻&战争&犯罪&动画&奇幻&剧情&冒险&悬疑&惊悚&其它片&大陆&TVB&韩剧&美剧&日剧&英剧&台剧&其它剧",
-                    "vodhref": "1&2&4&6&7&8&9&10&11&12&13&14&15&16&17&18&19&20&21&22&23&24&25&26&27",
-                    "ico": "https://shdy2.com/favicon.ico",
-                    "url": "https://shdy2.com"
-                },
+
                 {
                     "title": "在线之家",
                     "vodtype": "电影&美剧&韩剧&日剧&泰剧&动漫",
@@ -62,13 +50,7 @@
                     "ico": "https://xiaoxiaojia.oss-accelerate.aliyuncs.com/statics/img/favicon.ico",
                     "url": "https://www.libvio.cc"
                 },
-                {
-                    "title": "看一看",
-                    "vodtype": "电影&连续剧&综艺&动漫&动作片&喜剧片&爱情片&科幻片&恐怖片&剧情片&战争片&纪录片&微电影&惊悚片&悬疑片&国产剧&港台剧&日韩剧&欧美剧&泰剧&海外剧&TV综艺&音乐MV&TV版&电影版&剧场版&国语经典",
-                    "vodhref": "1&2&3&4&5&6&7&8&9&10&11&16&18&20&21&12&13&14&15&19&32&26&31&23&24&25&36",
-                    "ico": "https://www.kanyikanys.cc/template/blank/Images/logo.png",
-                    "url": "https://www.kanyikanys.cc"
-                },
+
                 {
                     "title": "哔嘀影视",
                     "vodtype": "不限&电影&电视剧",
@@ -103,6 +85,13 @@
                     "vodhref": "1&2&3&4",
                     "ico": "https://dm84.tv/favicon.ico",
                     "url": "https://dm84.tv"
+                },
+                {
+                    "title": "天堂影视",
+                    "vodtype": "电影&电视剧&综艺&动漫&短剧&伦理片&AI漫剧",
+                    "vodhref": "1&2&3&4&19&20&49",
+                    "ico": "http://jingpinyugan.com/favicon.ico",
+                    "url": "http://jingpinyugan.com"
                 }
             ]
         }

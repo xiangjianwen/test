@@ -397,7 +397,7 @@ function hikhmerj() {
                     var url = 'hiker://empty' + spl + '/playtop?channel=' + clsu[i] + '&rate=3&page=fypage&pagesize=21';
                 } else if (/juhuang/.test(spl)) {
                     var url = spl + '/type/' + clsu[i] + '_type_fypage.html[firstPage=' + spl + '/type/' + clsu[i] + '_type.html]';
-                } else if (/dmla|tt776b/.test(spl)) {
+                } else if (/dmla|tt776b|jingpinyugan/.test(spl)) {
                     var url = spl + '/type/' + clsu[i] + '-fypage.html[firstPage=' + spl + '/type/' + clsu[i] + '.html]';
                 } else if (/80kp/.test(spl)) {
                     var url = spl + '/films/' + clsu[i] + '_fypage.html[firstPage=' + spl + '/films/' + clsu[i] + '.html]';
@@ -1137,13 +1137,15 @@ function clsrule() {
             var list = pdfa(html, '.globalPicList&&li');
         } else if (/public-list-button/.test(html) && /public-list-box/.test(html)) {
             var list = pdfa(html, '.list-vod||.border-box&&.public-list-box');
+        } else if (/jingpinyugan/.test(MY_URL) && /movie-card/.test(html)) {
+            var list = pdfa(html, 'body&&.movie-card');
         }
         //setError(list.length);
 
         for (var i = 0; i < list.length; i++) {
             //图片
             try {
-                if (/auete|haozhansou|wwgz|bdys|xlys/.test(MY_URL)) {
+                if (/auete|haozhansou|wwgz|bdys|xlys|jingpinyugan/.test(MY_URL)) {
                     var img = pdfh(list[i], 'img&&src||data-echo');
                 } else if (/kunyu77|tyun77/.test(MY_URL)) {
                     var img = list[i].videoCover;
@@ -2587,6 +2589,31 @@ function omerj() {
         });
     };
     //setError(html);
+    //天堂影视(jingpinyugan)：详情页以 button[data-m3u8] 直接暴露播放直链，提取后交给 omlazy 嗅探播放
+    if (/jingpinyugan/.test(omdomin)) {
+        var btns = html.match(/<button[^>]*data-m3u8="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/button>/g) || [];
+        if (btns.length > 0) {
+            d.push({title: '在线播放', col_type: 'text_1'});
+            for (var bi = 0; bi < btns.length; bi++) {
+                var bm = btns[bi].match(/data-m3u8="(https?:\/\/[^"]+)"/);
+                if (!bm) continue;
+                var bt = btns[bi].replace(/<[^>]+>/g, '').replace(/^\s+|\s+$/g, '');
+                var blink = bm[1];
+                d.push({
+                    title: bt || ('线路' + (bi + 1)),
+                    url: 'hiker://empty$$$' + omdomin + '$$$' + blink + '$$$' + (bt || ('线路' + (bi + 1))) + '$$$' + `@lazyRule=.js:/*refreshX5WebView*/eval(fetch('hiker://files/rules/xyq/hikermovie.js'));omlazy();`,
+                    extra: {
+                        blockRules: ['.css', '.gif', '.jpeg', '.png', '.ico', 'cnzz', '.51.la', 'google', 'xn--*:*', 'hm.baidu.com', '/ads/*.js'],
+                        referer: omdomin
+                    },
+                    col_type: 'flex_button'
+                });
+            }
+            res.data = d;
+            setHomeResult(res);
+            return;
+        }
+    }
     //线路统计
     if (/kunyu77|tyun77/.test(omdomin)) {
         var conts = [""];

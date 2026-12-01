@@ -1865,6 +1865,8 @@ function ssjiex() {
             var list = pdfa(html, '.search_list&&li');
         } else if (/jingpinyugan/.test(spl) && /class="grid4"/.test(html) && /class="card"/.test(html)) {
             var list = pdfa(html, 'body&&.grid4&&a.card');
+        } else if (/jingpinyugan/.test(spl) && /movie-card/.test(html)) {
+            var list = pdfa(html, 'body&&.movie-card');
         } else if (/list-unstyled/.test(html) && /justify-content-between/.test(html)) {
             var list = pdfa(html, 'body&&.list-unstyled');
         } else if (/globalMarginTop/.test(html) && /globalPicList/.test(html)) {

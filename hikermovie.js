@@ -1230,7 +1230,7 @@ function clsrule() {
                 } else if (/aowu/.test(spl)) {
                     var url = spl + list[i].url;
                 } else if (/netflixgc/.test(spl)) {
-                    var url = spl + '/detail/' + list[i].vod_id + '.html';
+                    var url = spl + '/voddetail/' + list[i].vod_id + '.html';
                 } else if (/xiaoh/.test(spl)) {
                     var url = spl + '/detail/' + list[i].vod_id + '/';
                 } else {
@@ -3248,6 +3248,8 @@ function hikchapter() {
 function omlazy() {
     var myurl = input.split('$$$')[1];
     var srcurl = input.split('$$$')[2];
+    //选集链接是站内相对路径时补全域名（如奈飞工厂 /vodplay/xxx.html）
+    if (srcurl && srcurl.charAt(0) == '/' && /^https?:/.test(myurl)) srcurl = myurl + srcurl;
     var epititle = input.split('$$$')[3];
     var pgt = getPageTitle() + '-' + epititle;
     getItem('enabledpush', '0') == '0' ? setItem('singlepush', '0') : '';

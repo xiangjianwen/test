@@ -4098,8 +4098,33 @@ function omlazy() {
             }
             //结束加接口
         }
+        //奈飞工厂(www.netflixgc.com)：单独处理，避免通用分支解析失败后跳网页
+        else if (/netflixgc/.test(myurl)) {
+            var nfph = '';
+            try {
+                nfph = fetch(srcurl, {
+                    headers: {
+                        "User-Agent": MOBILE_UA,
+                        "Referer": myurl
+                    }
+                }) || '';
+            } catch (e) {}
+            var nfpm = nfph.match(/var\s+player_[A-Za-z0-9]+\s*=\s*(\{[\s\S]*?\})\s*;?\s*<\/script>/);
+            if (!nfpm) return 'toast://奈飞工厂播放页拉取失败，请重试或换线路';
+            var nfp = null;
+            try { nfp = JSON.parse(nfpm[1]); } catch (e) {}
+            if (!nfp) return 'toast://奈飞工厂播放数据解析失败';
+            var nfu = nfp.url || '';
+            if (nfp.encrypt == 1) {
+                nfu = unescape(nfu);
+            } else if (nfp.encrypt == 2) {
+                nfu = unescape(base64Decode(nfu));
+            }
+            if (/\.m3u8|\.mp4/.test(nfu)) return singlepush(nfu + '#isVideo=true#');
+            return 'toast://该线路无直链，请切换其他线路';
+        }
         //孤单&TVB云播&追剧
-        else if (/viptv|9eguoyu|kkju|cokemv|libvio|zxzj|fantuanhd|juhuang|xmaomi|fositv|dianyi\.ng|jiuku|nyafun|1010dy|netflixgc|maolvys/.test(myurl)) {
+        else if (/viptv|9eguoyu|kkju|cokemv|libvio|zxzj|fantuanhd|juhuang|xmaomi|fositv|dianyi\.ng|jiuku|nyafun|1010dy|maolvys/.test(myurl)) {
             var phtml = fetch(srcurl, {
                 headers: {
                     "User-Agent": MOBILE_UA,

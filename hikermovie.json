@@ -87,6 +87,13 @@
                     "url": "https://dm84.tv"
                 },
                 {
+                    "title": "天堂影视",
+                    "vodtype": "电影&电视剧&综艺&动漫&短剧&伦理片&AI漫剧",
+                    "vodhref": "1&2&3&4&19&20&49",
+                    "ico": "http://jingpinyugan.com/favicon.ico",
+                    "url": "http://jingpinyugan.com"
+                },
+                {
                     "title": "APP影院",
                     "vodtype": "电影&连续剧&综艺&动漫",
                     "vodhref": "1&2&3&4",
@@ -99,41 +106,6 @@
                     "vodhref": "dianying&dianshiju&zongyi&dongman&duanju",
                     "ico": "http://www.gztrip169.com/favicon.ico",
                     "url": "http://www.gztrip169.com/"
-                },
-                {
-                    "title": "无尽资源",
-                    "vodtype": "电影&连续剧&综艺&动漫",
-                    "vodhref": "1&2&3&4",
-                    "ico": "https://api.wujinapi.me/favicon.ico",
-                    "url": "https://api.wujinapi.me/api.php/provide/vod"
-                },
-                {
-                    "title": "红牛资源",
-                    "vodtype": "电影&连续剧&综艺&动漫",
-                    "vodhref": "1&2&3&4",
-                    "ico": "https://www.hongniuzy2.com/favicon.ico",
-                    "url": "https://www.hongniuzy2.com/api.php/provide/vod"
-                },
-                {
-                    "title": "非凡资源",
-                    "vodtype": "电影&连续剧&综艺&动漫",
-                    "vodhref": "1&2&3&4",
-                    "ico": "https://api.ffzyapi.com/favicon.ico",
-                    "url": "https://api.ffzyapi.com/api.php/provide/vod"
-                },
-                {
-                    "title": "极速资源",
-                    "vodtype": "电影&电视剧&综艺&动漫",
-                    "vodhref": "2&1&27&17",
-                    "ico": "https://jszyapi.com/favicon.ico",
-                    "url": "https://jszyapi.com/api.php/provide/vod"
-                },
-                {
-                    "title": "魔都资源",
-                    "vodtype": "电影&连续剧&综艺",
-                    "vodhref": "7&8&9",
-                    "ico": "https://caiji.moduapi.cc/favicon.ico",
-                    "url": "https://caiji.moduapi.cc/api.php/provide/vod"
                 }
             ]
         }

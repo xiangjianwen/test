@@ -3813,8 +3813,8 @@ function omlazy() {
             }
         }
 
-        //4K鸭
-        else if (/netflix/.test(myurl)) {
+        //4K鸭（netflixgc 走下方专属分支，这里必须排除，否则会被提前截胡导致专属分支成死代码）
+        else if (/netflix(?!gc)/.test(myurl)) {
             var phtml = fetch(srcurl, {
                 headers: {
                     "User-Agent": MOBILE_UA,
@@ -4280,8 +4280,10 @@ function omlazy() {
             return singlepush(srcurl)
         }
     } catch (e) {
-        log('报错打开原网页');
-        return srcurl
+        //解析失败时不再 return srcurl 兜底（那会让海阔直接打开原网页，用户反馈“跳转到网页播放”）。
+        //改为 toast 提示，强制走播放器的线路仍失败时让用户换线路/重试，而不是静默跳网页。
+        log('播放解析报错，已阻止跳转原网页: ' + (e && e.message ? e.message : String(e)));
+        return 'toast://播放解析失败，请切换线路或稍后重试';
     }
 }
 

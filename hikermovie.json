@@ -29,8 +29,8 @@
                 },
                 {
                     "title": "奈菲影视",
-                    "vodtype": "全部&动画&动画电影&日剧&泰剧&电影&电视剧&真人秀&纪录片&美剧&美漫&英剧&西班牙剧&韩剧",
-                    "vodhref": "movie_bt&movie_bt_series/%e5%8a%a8%e7%94%bb&movie_bt_series/%e5%8a%a8%e7%94%bb%e7%94%b5%e5%bd%b1&movie_bt_series/riju&movie_bt_series/taiju&movie_bt_series/dianying&movie_bt_series/dianshiju&movie_bt_series/%e7%9c%9f%e4%ba%ba%e7%a7%80&movie_bt_series/jilupian&movie_bt_series/meiju&movie_bt_series/%e7%be%8e%e6%bc%ab/&movie_bt_series/%e8%8b%b1%e5%89%a7&movie_bt_series/xibanyaju&movie_bt_series/hanju",
+                    "vodtype": "全部&电影&电视剧&动画&综艺",
+                    "vodhref": "filter&movie&tv&anime&variety",
                     "ico": "https://www.nfyingshi.com/wp-content/themes/mibt/favicon.ico",
                     "url": "https://www.nfyingshi.com"
                 },

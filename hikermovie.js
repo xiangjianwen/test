@@ -363,7 +363,9 @@ function hikhmerj() {
                     var url = spl + '/type/' + clsu[i] + '-fypage.html';
                 } else if (/dm84/.test(spl)) {
                     var url = spl + '/list-' + clsu[i] + '-fypage.html';
-                } else if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi/.test(spl)) {
+                } else if (/nfyingshi/.test(spl)) {
+                    var url = spl + '/' + clsu[i] + '?page=fypage[firstPage=' + spl + '/' + clsu[i] + ']';
+                } else if (/czzzu|czys|cz01|czzy|magedn|subaibai/.test(spl)) {
                     var url = spl + '/' + clsu[i] + '/page/fypage[firstPage=' + spl + '/' + clsu[i] + ']';
                 } else if (/auete|haozhansou|7xdy/.test(spl)) {
                     var url = spl + '/' + clsu[i] + '/indexfypage.html[firstPage=' + spl + '/' + clsu[i] + '/index.html]';
@@ -620,7 +622,9 @@ function hikhmerj() {
             var conts = pdfa(html, 'body&&.v_list');
         } else if (/class\=\"c2_list/.test(html)) {
             var conts = pdfa(html, 'body&&.c2_list');
-        } else if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi/.test(spl)) {
+        } else if (/nfyingshi/.test(spl)) {
+            var conts = [html];
+        } else if (/czzzu|czys|cz01|czzy|magedn|subaibai/.test(spl)) {
             var conts = pdfa(html, 'body&&.bt_img');
         } else if (/mo-part-round/.test(html) && /mo-situ-name/.test(html)) {
             var conts = pdfa(html, 'body&&.mo-part-round:has(.mo-situ-name)');
@@ -715,6 +719,8 @@ function hikhmerj() {
                 var list = pdfa(conts[i], 'body&&li:has(img)');
             } else if (html.indexOf('c2_list') != -1) {
                 var list = pdfa(conts[i], 'body&&li:has(.lazyload)');
+            } else if (/nfyingshi/.test(spl)) {
+                var list = pdfa(conts[i], 'body&&.movie-card');
             } else {
                 var list = pdfa(conts[i], 'body&&li:has(a)')
             }
@@ -725,7 +731,7 @@ function hikhmerj() {
                 //图片
                 //log(list[j]);
                 try {
-                    if (/auete|haozhansou|wwgz/.test(spl)) {
+                    if (/auete|haozhansou|wwgz|nfyingshi/.test(spl)) {
                         var img = pdfh(list[j], 'img&&data-src||src||data-echo');
                     } else if (/kunyu77|tyun77/.test(spl)) {
                         var img = list[j].vod_pic;
@@ -1077,7 +1083,9 @@ function clsrule() {
             var list = JSON.parse(html).data.list;
         } else if (/md5key|aowu/.test(MY_URL)) {
             var list = JSON.parse(html).list;
-        } else if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi/.test(MY_URL)) {
+        } else if (/nfyingshi/.test(MY_URL) && /movie-card/.test(html)) {
+            var list = pdfa(html, 'body&&.movie-card');
+        } else if (/czzzu|czys|cz01|czzy|magedn|subaibai/.test(MY_URL)) {
             var list = pdfa(html, '.bt_img&&li');
         } else if (/myui-vodlist/.test(html) && /pic-tag|pic-text/.test(html)) {
             var list = pdfa(html, ".myui-vodlist&&li:has(a)");
@@ -1152,7 +1160,9 @@ function clsrule() {
         for (var i = 0; i < list.length; i++) {
             //图片
             try {
-                if (/auete|haozhansou|wwgz|bdys|xlys|jingpinyugan/.test(MY_URL)) {
+                if (/nfyingshi/.test(MY_URL)) {
+                    var img = pdfh(list[i], 'img:not(.ranking-number-svg)&&data-src||src');
+                } else if (/auete|haozhansou|wwgz|bdys|xlys|jingpinyugan/.test(MY_URL)) {
                     var img = pdfh(list[i], 'img&&src||data-echo');
                 } else if (/kunyu77|tyun77/.test(MY_URL)) {
                     var img = list[i].videoCover;

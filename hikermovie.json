@@ -14,49 +14,11 @@
                     "url": "https://vip.wwgz.cn:5200"
                 },
                 {
-                    "title": "TVB云播",
-                    "vodtype": "电影&电视剧&综艺&动漫&动作片&喜剧片&爱情片&科幻片&恐怖片&剧情片&战争片&国产剧&港台剧&日韩剧&欧美剧&短剧",
-                    "vodhref": "1&2&3&4&6&7&8&9&10&11&12&13&14&15&16&19",
-                    "ico": "http://www.viptv03.com//logo.png",
-                    "url": "http://www.viptv03.com/"
-                },
-
-                {
                     "title": "鸭奈飞",
                     "vodtype": "电影&连续剧&综艺&动漫",
                     "vodhref": "1&2&3&4",
                     "ico": "https://www.netflixgc.com/upload/mxprocms/20230331-1/1362b3640334c876948d91690f850f80.png",
                     "url": "https://www.netflixgc.com"
-                },
-
-                {
-                    "title": "在线之家",
-                    "vodtype": "电影&美剧&韩剧&日剧&泰剧&动漫",
-                    "vodhref": "1&2&3&4&5&6",
-                    "ico": "https://zxzjbackup.oss-cn-shenzhen.aliyuncs.com/logo_min.png",
-                    "url": "https://www.zxzjhd.com"
-                },
-                {
-                    "title": "Auete",
-                    "vodtype": "电影&电视剧&综艺&动漫",
-                    "vodhref": "Movie&Tv&Zy&Dm",
-                    "ico": "https://auete.cc/statics/picture/logo.png",
-                    "url": "https://auete.cc"
-                },
-                {
-                    "title": "LIBVIO",
-                    "vodtype": "电影&连续剧&动漫&日韩剧&欧美剧&即将上线",
-                    "vodhref": "1&2&4&15&16&27",
-                    "ico": "https://xiaoxiaojia.oss-accelerate.aliyuncs.com/statics/img/favicon.ico",
-                    "url": "https://www.libvio.cc"
-                },
-
-                {
-                    "title": "哔嘀影视",
-                    "vodtype": "不限&电影&电视剧",
-                    "vodhref": "&?type=0&?type=1",
-                    "ico": "https://wecounty-1300407952.file.myqcloud.com/app/svg/2022/5/20220523150310196THO.svg?images_logo1_svg",
-                    "url": "https://v.xlys.ltd.ua"
                 },
                 {
                     "title": "厂长资源",

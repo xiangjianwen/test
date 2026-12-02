@@ -2726,7 +2726,8 @@ function omerj() {
 
     //setError(tabs);
     //列表统计
-    if (/czzzu|czys|czzy|cz01|magedn|subaibai|nfyingshi/.test(omdomin)) {
+    //厂长资源详情页实际域名是 4kcz.com（列表海报 href 指向 4kcz），选集容器同为 .paly_list_btn
+    if (/czzzu|czys|czzy|cz01|magedn|subaibai|nfyingshi|4kcz/.test(omdomin)) {
         var conts = pdfa(html, 'body&&.paly_list_btn');
     } else if (/anthology-list-play/.test(html) && /anthology-list-box/.test(html)) {
         var tabs = pdfa(html, '.anthology-tab&&a');
@@ -3974,6 +3975,21 @@ function omlazy() {
                 }
             }
             return x5rule(jiek + urll, srcurl);
+        }
+        //厂长资源(4kcz/czzymovie)：播放页以 iframe 嵌入 py1080p 播放器，二次请求提取 mp4/m3u8 直链
+        else if (/4kcz|czzymovie/.test(myurl)) {
+            try {
+                var czp = fetch(srcurl, { headers: { "User-Agent": MOBILE_UA, "Referer": myurl } }) || '';
+                var czif = czp.match(/<iframe[^>]*\bsrc="(https?:\/\/[^"]+)"/i);
+                if (czif) {
+                    var czph = fetch(czif[1], { headers: { "User-Agent": MOBILE_UA, "Referer": myurl } }) || '';
+                    var czm = czph.match(/https?:\/\/[^"'\s<>)]+\.(m3u8|mp4)(\?[^"'\s<>)]*)?/i);
+                    if (czm && !/\.(gif|jpg|jpeg|png)/i.test(czm[0])) {
+                        return singlepush(czm[0] + '#isVideo=true#');
+                    }
+                }
+            } catch (e) {}
+            return 'toast://厂长资源播放解析失败，请切换选集或稍后重试';
         }
         //大师兄&BD电影&思古&爱迪&极品&迪迪&九州&饭团
         else if (/dsxys|unss|xifanys|kanju77|vipmv|zjdr\.vip|zhuijudr|cccu|haokanju|yingkuya|98bbw|1090ys|miniku|1080p|ysgc|3443|ak1080|tkznp|4kcz|smdyy|tegouys|lekkan|gfvod|bulei|sbdm|xy1080|moefun|aowu|jukankan|cs1369|duanju|dmla|tt776b|xxjio/.test(myurl)) {

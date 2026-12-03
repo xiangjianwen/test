@@ -2737,7 +2737,9 @@ function omerj() {
     //setError(tabs);
     //列表统计
     //厂长资源详情页实际域名是 4kcz.com（列表海报 href 指向 4kcz），选集容器同为 .paly_list_btn
-    if (/czzzu|czys|czzy|cz01|magedn|subaibai|nfyingshi|4kcz/.test(omdomin)) {
+    if (/nfyingshi/.test(omdomin)) {
+        var conts = [html];
+    } else if (/czzzu|czys|czzy|cz01|magedn|subaibai|4kcz/.test(omdomin)) {
         var conts = pdfa(html, 'body&&.paly_list_btn');
     } else if (/anthology-list-play/.test(html) && /anthology-list-box/.test(html)) {
         var tabs = pdfa(html, '.anthology-tab&&a');
@@ -2814,7 +2816,9 @@ function omerj() {
     if (conts || tabs) {
         for (var i = 0; i < conts.length; i++) {
             //取各列表
-            if (/kunyu77|tyun77/.test(omdomin)) {
+            if (/nfyingshi/.test(omdomin)) {
+                var list = pdfa(conts[i], 'body&&a.episode-link');
+            } else if (/kunyu77|tyun77/.test(omdomin)) {
                 var list = JSON.parse(html).data.episodes;
             } else if (/contentURL/.test(html) && /movievod/.test(html)) {
                 var list = conts[i].match(/name=\"copy_sel[\s\S]*?<span>/g);
@@ -2883,7 +2887,10 @@ function omerj() {
             var link = {};
             for (var j = 0; j < list.length; j++) {
                 //选集标题与链接
-                if (/kunyu77|tyun77/.test(omdomin)) {
+                if (/nfyingshi/.test(omdomin)) {
+                    var title = pdfh(list[j], "a&&data-episode");
+                    var link = pd(list[j], "a&&href");
+                } else if (/kunyu77|tyun77/.test(omdomin)) {
                     var title = list[j].episode;
                     var link = JSON.stringify(list[j].playurls);
                 } else if (/renrenmi/.test(omdomin)) {
@@ -3183,7 +3190,9 @@ function hikchapter() {
         }
 
         //列表统计
-        if (/czzzu|czys|czzy|cz01|magedn|subaibai|nfyingshi/.test(omdomin)) {
+        if (/nfyingshi/.test(omdomin)) {
+            var conts = [html];
+        } else if (/czzzu|czys|czzy|cz01|magedn|subaibai/.test(omdomin)) {
             var conts = pdfa(html, 'body&&.paly_list_btn');
         } else if (/tab-content/.test(html) && /list-unstyled/.test(html)) {
             var conts = pdfa(html, 'body&&.tab-content&&ul');
@@ -3234,6 +3243,8 @@ function hikchapter() {
         for (var i = 0; i < conts.length; i++) {
             if (/<rss/.test(html) && /<video>/.test(html)) {
                 var list = conts[i].split(">\n")[1].split("\n<")[0].split("#");
+            } else if (/nfyingshi/.test(omdomin)) {
+                var list = pdfa(conts[i], 'body&&a.episode-link');
             } else if (/kunyu77|tyun77/.test(omdomin)) {
                 var list = conts;
             } else if (/contentURL/.test(html) && /movievod/.test(html)) {
@@ -3693,8 +3704,53 @@ function omlazy() {
             var fro = cms_player.name;
             return x5rule(jiek + urll, srcurl);
         }
+        //奈菲影视
+        else if (/nfyingshi/.test(myurl)) {
+            var nfToken = srcurl.split('?')[0].replace(/\/+$/, '').split('/').pop();
+            var nfHtml = fetch(srcurl, {
+                headers: {
+                    'User-Agent': MOBILE_UA
+                }
+            });
+            var nfDataid = '';
+            var nfBlocks = nfHtml.split('<a ');
+            for (var nbi = 1; nbi < nfBlocks.length; nbi++) {
+                if (nfBlocks[nbi].indexOf('href="/play/' + nfToken + '"') > -1) {
+                    var nfDm = nfBlocks[nbi].match(/dataid="(\d+)"/);
+                    if (nfDm) {
+                        nfDataid = nfDm[1];
+                        break;
+                    }
+                }
+            }
+            if (!nfDataid) {
+                var nfAny = nfHtml.match(/dataid="(\d+)"/);
+                if (nfAny) nfDataid = nfAny[1];
+            }
+            if (!nfDataid) return 'toast://奈菲影视:未取到播放ID';
+            eval(getCryptoJS());
+            var nfTs = new Date().getTime();
+            var nfSig = CryptoJS.HmacSHA256(nfDataid + ':' + nfTs + ':' + nfToken, nfToken).toString().slice(0, 32);
+            var nfApi = myurl + '/video/play?p=' + nfDataid + '&v=' + nfToken + '&q=480&s=' + nfSig + '&t=' + nfTs + '&k=0';
+            var nfResp = fetch(nfApi, {
+                headers: {
+                    'User-Agent': MOBILE_UA,
+                    'Referer': srcurl,
+                    'Origin': myurl
+                }
+            });
+            var nfJson = JSON.parse(nfResp);
+            if (nfJson && nfJson.code == 200 && nfJson.data && nfJson.data.quality_urls) {
+                var nfUrls = nfJson.data.quality_urls;
+                for (var nui = 0; nui < nfUrls.length; nui++) {
+                    var nfU = nfUrls[nui].url || '';
+                    if (/^https?:/.test(nfU) && /\.m3u8/.test(nfU)) return singlepush(nfU);
+                }
+            }
+            return 'toast://奈菲影视:未获取到播放地址';
+        }
         //Magedn
-        else if (/magedn|czzzu|czys|czzy|cz01|subaibai|nfyingshi/.test(myurl)) {
+        else if (/magedn|czzzu|czys|czzy|cz01|subaibai/.test(myurl)) {
             var html = request(srcurl, {});
             if (html.indexOf('人机身份验证，请完成以下操作') > -1 || html.indexOf('人机识别，请稍等') > -1) {
                 eval(getItem('huadong').replace(/refre/g, myurl));

@@ -1369,7 +1369,9 @@ function hiksearch() {
             url = url + '/search/' + spl[2] + '----------fypage---.html';
         } else if (/oftens|wwys/.test(url)) {
             url = url + '/oftenssearch/' + spl[2] + '----------fypage---.html';
-        } else if (/magedn|nfyingshi/.test(url)) {
+        } else if (/nfyingshi/.test(url)) {
+            url = url + '/search?q=' + spl[2];
+        } else if (/magedn/.test(url)) {
             url = url + '/page/fypage?s=' + spl[2];
         } else if (/czzzu|czys|cz01|czzy/.test(url)) {
             url = url + '/page/fypage?s=' + spl[2];
@@ -1380,7 +1382,7 @@ function hiksearch() {
         } else if (/viptv|vipmv|zjdr\.vip|zhuijudr|9eguoyu/.test(url)) {
             url = url + '/vod/search/page/fypage/wd/' + spl[2] + '.html';
         } else if (/netflixgc/.test(url)) {
-            url = url + '/vod/search/' + spl[2] + '----------fypage---.html';
+            url = url + '/vodsearch/' + spl[2] + '----------fypage---.html';
         } else if (/nkvod/.test(url)) {
             url = url + '/nk/' + spl[2] + '----------fypage---.html';
         } else if (/smdyy|fantuanhd/.test(url)) {
@@ -1881,6 +1883,10 @@ function ssjiex() {
             var list = pdfa(html, 'body&&.search-box');
         } else if (/search_list/.test(html)) {
             var list = pdfa(html, '.search_list&&li');
+        } else if (/nfyingshi/.test(spl) && /group relative/.test(html)) {
+            var list = pdfa(html, 'body&&.group.relative:has(img)');
+        } else if (/netflixgc/.test(spl) && /search-list/.test(html)) {
+            var list = pdfa(html, 'body&&.search-list');
         } else if (/jingpinyugan/.test(spl) && /class="grid4"/.test(html) && /class="card"/.test(html)) {
             var list = pdfa(html, 'body&&.grid4&&a.card');
         } else if (/jingpinyugan/.test(spl) && /movie-card/.test(html)) {

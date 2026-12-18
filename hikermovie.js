@@ -624,6 +624,8 @@ function hikhmerj() {
             var conts = pdfa(html, 'body&&.c2_list');
         } else if (/nfyingshi/.test(spl)) {
             var conts = [html];
+        } else if (/jingpinyugan/.test(spl) && /video-grid/.test(html)) {
+            var conts = pdfa(html, 'body&&.video-grid');
         } else if (/czzzu|czys|cz01|czzy|magedn|subaibai/.test(spl)) {
             var conts = pdfa(html, 'body&&.bt_img');
         } else if (/mo-part-round/.test(html) && /mo-situ-name/.test(html)) {
@@ -689,7 +691,9 @@ function hikhmerj() {
         //setError(conts);
         for (var i = 0; i < conts.length; i++) {
             //主页片单列表
-            if (/kunyu77|tyun77/.test(spl)) {
+            if (/jingpinyugan/.test(spl) && /video-grid/.test(html)) {
+                var list = pdfa(conts[i], 'body&&.item');
+            } else if (/kunyu77|tyun77/.test(spl)) {
                 var list = conts[i].content;
             } else if (html.indexOf('mo-part-round') != -1) {
                 var list = pdfa(conts[i], 'body&&.mo-cols-info');
@@ -731,7 +735,9 @@ function hikhmerj() {
                 //图片
                 //log(list[j]);
                 try {
-                    if (/auete|haozhansou|wwgz|nfyingshi/.test(spl)) {
+                    if (/jingpinyugan/.test(spl)) {
+                        var img = pdfh(list[j], 'img&&src||data-src');
+                    } else if (/auete|haozhansou|wwgz|nfyingshi/.test(spl)) {
                         var img = pdfh(list[j], 'img&&data-src||src||data-echo');
                     } else if (/kunyu77|tyun77/.test(spl)) {
                         var img = list[j].vod_pic;
@@ -753,7 +759,9 @@ function hikhmerj() {
 
                 //描述
                 try {
-                    if (/class="jidi"|class="hdinfo"|class="qr"/.test(list[j])) {
+                    if (/jingpinyugan/.test(spl)) {
+                        var desc = pdfh(list[j], '.marks&&Text');
+                    } else if (/class="jidi"|class="hdinfo"|class="qr"/.test(list[j])) {
                         var desc = pdfh(list[j], '.jidi||.hdinfo||.qr&&Text');
                     } else if (/leo-video-remark/.test(list[j]) && /leo-video-(\S*?)item/.test(list[i])) {
                         var desc = pdfh(list[j], '.leo-video-remark&&Text');
@@ -772,7 +780,11 @@ function hikhmerj() {
                     }
                 } catch (e) {}
                 //标题
-                if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi|renrenmi/.test(spl)) {
+                if (/jingpinyugan/.test(spl)) {
+                    var title = pdfh(list[j], '.title&&Text');
+                    var jptm = title.match(/《([^》]+)》/);
+                    if (jptm) title = jptm[1];
+                } else if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi|renrenmi/.test(spl)) {
                     var title = pdfh(list[j], 'h3&&Text');
                 } else if (/kunyu77|tyun77/.test(spl)) {
                     var title = list[j].vod_name;
@@ -1079,7 +1091,9 @@ function clsrule() {
     } else {
         refreshX5WebView("");
         //取分类片单列表
-        if (/kunyu77|tyun77/.test(MY_URL)) {
+        if (/jingpinyugan/.test(MY_URL) && /video-grid/.test(html)) {
+            var list = pdfa(html, 'body&&.item:has(.thumb)');
+        } else if (/kunyu77|tyun77/.test(MY_URL)) {
             var list = JSON.parse(html).data.list;
         } else if (/md5key|aowu/.test(MY_URL)) {
             var list = JSON.parse(html).list;
@@ -1184,7 +1198,9 @@ function clsrule() {
 
             //描述
             try {
-                if (/class="jidi"|class="hdinfo"|class="qr"/.test(list[i])) {
+                if (/jingpinyugan/.test(MY_URL)) {
+                    var desc = pdfh(list[i], '.marks&&Text');
+                } else if (/class="jidi"|class="hdinfo"|class="qr"/.test(list[i])) {
                     var desc = pdfh(list[i], '.jidi||.hdinfo||.qr&&Text');
                 } else if (/jingpinyugan/.test(MY_URL) && /class="r"/.test(list[i])) {
                     var desc = pdfh(list[i], '.r&&Text');
@@ -1206,7 +1222,11 @@ function clsrule() {
             } catch (e) {}
 
             //标题
-            if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi|renrenmi|bdys|xlys/.test(MY_URL)) {
+            if (/jingpinyugan/.test(MY_URL)) {
+                var title = pdfh(list[i], '.title&&Text');
+                var jptm = title.match(/《([^》]+)》/);
+                if (jptm) title = jptm[1];
+            } else if (/czzzu|czys|cz01|czzy|magedn|subaibai|nfyingshi|renrenmi|bdys|xlys/.test(MY_URL)) {
                 var title = pdfh(list[i], "h3&&Text");
             } else if (/kunyu77|tyun77/.test(MY_URL)) {
                 var title = list[i].title;
@@ -1424,7 +1444,7 @@ function hiksearch() {
         } else if (/bdys|xlys/.test(url)) {
             url = url + '/search/' + spl[2] + '/fypage';
         } else if (/jingpinyugan/.test(url)) {
-            url = url + '/search/' + spl[2] + '-fypage.html';
+            url = url + '/search/-------------.html?wd=' + spl[2] + '&submit=';
         } else if (/appmovie/.test(url)) {
             url = url + '/index.php/vod/search/page/fypage/wd/' + spl[2] + '.html';
         } else if (/gztrip169|erica953/.test(url)) {
@@ -1887,6 +1907,8 @@ function ssjiex() {
             var list = pdfa(html, 'body&&.group.relative:has(img)');
         } else if (/netflixgc/.test(spl) && /search-list/.test(html)) {
             var list = pdfa(html, 'body&&.search-list');
+        } else if (/jingpinyugan/.test(spl) && /video-grid/.test(html)) {
+            var list = pdfa(html, 'body&&.item:has(.thumb)');
         } else if (/jingpinyugan/.test(spl) && /class="grid4"/.test(html) && /class="card"/.test(html)) {
             var list = pdfa(html, 'body&&.grid4&&a.card');
         } else if (/jingpinyugan/.test(spl) && /movie-card/.test(html)) {
@@ -1993,7 +2015,11 @@ function ssjiex() {
                 } else {
                     //标题
                     try {
-                        if (/txtHeight/.test(list[i]) && /sTit/.test(list[i])) {
+                        if (/jingpinyugan/.test(spl)) {
+                            var title = pdfh(list[i], '.title&&Text');
+                            var jptm = title.match(/《([^》]+)》/);
+                            if (jptm) title = jptm[1];
+                        } else if (/txtHeight/.test(list[i]) && /sTit/.test(list[i])) {
                             var title = pdfh(list[i], '.sTit&&Text');
                         } else if (/img/.test(list[i]) && /alt/.test(list[i]) && !/<!-- <img/.test(list[i])) {
                             var title = pdfh(list[i], 'img[alt]&&alt');
@@ -2043,8 +2069,8 @@ function ssjiex() {
                     try {
                         if (/kunyu77|tyun77/.test(spl)) {
                             var desc = list[i].msg;
-                        } else if (/jingpinyugan/.test(spl) && /class="r"/.test(list[i])) {
-                            var desc = pdfh(list[i], '.r&&Text');
+                        } else if (/jingpinyugan/.test(spl)) {
+                            var desc = pdfh(list[i], '.marks&&Text');
                         } else if (/vbox/.test(list[i]) && /vbox_t/.test(list[i])) {
                             var desc = pdfh(list[i], 'span&&Text');
                         } else if (/class="jidi"|class="hdinfo"|class="qr"/.test(list[i])) {
@@ -2638,33 +2664,29 @@ function omerj() {
         });
     };
     //setError(html);
-    //天堂影视(jingpinyugan)：详情页以 button[data-m3u8] 直接暴露播放直链，提取后交给 omlazy 嗅探播放
+    //天堂影视(jingpinyugan)：改版后详情页 /weihu/{id}.html，选集与播放源在播放页 /play/{vid}-1-1.html
+    var jpvid = '';
     if (/jingpinyugan/.test(omdomin)) {
-        var btns = html.match(/<button[^>]*data-m3u8="(https?:\/\/[^"]+)"[^>]*>([\s\S]*?)<\/button>/g) || [];
-        if (btns.length > 0) {
-            d.push({title: '在线播放', col_type: 'text_1'});
-            for (var bi = 0; bi < btns.length; bi++) {
-                var bm = btns[bi].match(/data-m3u8="(https?:\/\/[^"]+)"/);
-                if (!bm) continue;
-                var bt = btns[bi].replace(/<[^>]+>/g, '').replace(/^\s+|\s+$/g, '');
-                var blink = bm[1];
-                d.push({
-                    title: bt || ('线路' + (bi + 1)),
-                    url: 'hiker://empty$$$' + omdomin + '$$$' + blink + '$$$' + (bt || ('线路' + (bi + 1))) + '$$$' + `@lazyRule=.js:/*refreshX5WebView*/eval(fetch('hiker://files/rules/xyq/hikermovie.js'));omlazy();`,
-                    extra: {
-                        blockRules: ['.css', '.gif', '.jpeg', '.png', '.ico', 'cnzz', '.51.la', 'google', 'xn--*:*', 'hm.baidu.com', '/ads/*.js'],
-                        referer: omdomin
-                    },
-                    col_type: 'flex_button'
-                });
-            }
-            res.data = d;
-            setHomeResult(res);
-            return;
-        }
+        jpvid = (MY_URL.match(/\/weihu\/(\d+)/) || MY_URL.match(/\/play\/(\d+)/) || [])[1] || '';
     }
     //线路统计
-    if (/kunyu77|tyun77/.test(omdomin)) {
+    if (/jingpinyugan/.test(omdomin)) {
+        var jpph = '';
+        if (jpvid) {
+            try {
+                jpph = fetch(omdomin + '/play/' + jpvid + '-1-1.html', {
+                    headers: {
+                        "User-Agent": MOBILE_UA,
+                        "Referer": MY_URL
+                    }
+                });
+            } catch (e) {}
+        }
+        if (jpph && /source-section/.test(jpph)) {
+            var tabs = pdfa(jpph, 'body&&.source-section&&.source-title');
+            var conts = pdfa(jpph, 'body&&.source-section&&.episode-list');
+        }
+    } else if (/kunyu77|tyun77/.test(omdomin)) {
         var conts = [""];
     } else if (/renrenmi/.test(omdomin)) {
         var tabs = pdfa(html, "body&&#playlist");
@@ -2822,7 +2844,9 @@ function omerj() {
     if (conts || tabs) {
         for (var i = 0; i < conts.length; i++) {
             //取各列表
-            if (/nfyingshi/.test(omdomin)) {
+            if (/jingpinyugan/.test(omdomin)) {
+                var list = pdfa(conts[i], 'body&&.ep-btn');
+            } else if (/nfyingshi/.test(omdomin)) {
                 var list = pdfa(conts[i], 'body&&a.episode-link');
             } else if (/kunyu77|tyun77/.test(omdomin)) {
                 var list = JSON.parse(html).data.episodes;
@@ -2893,7 +2917,12 @@ function omerj() {
             var link = {};
             for (var j = 0; j < list.length; j++) {
                 //选集标题与链接
-                if (/nfyingshi/.test(omdomin)) {
+                if (/jingpinyugan/.test(omdomin)) {
+                    var title = pdfh(list[j], "body&&Text");
+                    var jplink = pdfh(list[j], "a&&href");
+                    if (!jplink) jplink = omdomin + '/play/' + jpvid + '-' + (i + 1) + '-' + (j + 1) + '.html';
+                    var link = jplink;
+                } else if (/nfyingshi/.test(omdomin)) {
                     var title = pdfh(list[j], "a&&data-episode");
                     var link = pd(list[j], "a&&href");
                 } else if (/kunyu77|tyun77/.test(omdomin)) {
@@ -3167,7 +3196,20 @@ function hikchapter() {
         };
         //setError(html);
         //线路统计
-        if (/<rss/.test(html) && /<video>/.test(html)) {
+        if (/jingpinyugan/.test(omdomin)) {
+            var jpvid2 = (MY_URL.match(/\/weihu\/(\d+)/) || MY_URL.match(/\/play\/(\d+)/) || [])[1] || '';
+            var jpph2 = '';
+            try {
+                jpph2 = fetch(omdomin + '/play/' + jpvid2 + '-1-1.html', {
+                    headers: {
+                        "User-Agent": MOBILE_UA,
+                        "Referer": MY_URL
+                    }
+                });
+            } catch (e) {}
+            var conts = pdfa(jpph2, 'body&&.source-section&&.episode-list');
+            if (!conts || !conts.length) conts = [];
+        } else if (/<rss/.test(html) && /<video>/.test(html)) {
             var conts = pdfa(html.replace(/\<\!\[CDATA\[/g, '').replace(/\]\]\>/g, ''), 'rss&&dl&&dd');
         } else if (/kunyu77|tyun77/.test(omdomin)) {
             var conts = JSON.parse(html).data.episodes;
@@ -3247,7 +3289,9 @@ function hikchapter() {
         }
 
         for (var i = 0; i < conts.length; i++) {
-            if (/<rss/.test(html) && /<video>/.test(html)) {
+            if (/jingpinyugan/.test(omdomin)) {
+                var list = pdfa(conts[i], 'body&&.ep-btn');
+            } else if (/<rss/.test(html) && /<video>/.test(html)) {
                 var list = conts[i].split(">\n")[1].split("\n<")[0].split("#");
             } else if (/nfyingshi/.test(omdomin)) {
                 var list = pdfa(conts[i], 'body&&a.episode-link');
@@ -3268,7 +3312,7 @@ function hikchapter() {
         }
     } catch (e) {}
     //log(Math.max.apply(Math,chp));
-    setResult('更新至:' + (Math.max.apply(Math, chp)));
+    setResult('更新至:' + (chp.length ? Math.max.apply(Math, chp) : ''));
 }
 //最新章节函数结束
 
@@ -3542,7 +3586,20 @@ function omlazy() {
         //结束通用解析
 
         //资源网yun链
-        if (srcurl.indexOf("135-cdn") != -1) {
+        if (/jingpinyugan/.test(myurl)) {
+            //天堂影视改版后播放页 /play/{vid}-{sid}-{ep}.html 内嵌 const src = "m3u8直链"
+            var jpPhtml = fetch(srcurl, {
+                headers: {
+                    "User-Agent": MOBILE_UA,
+                    "Referer": myurl
+                }
+            });
+            var jpM = jpPhtml.match(/const\s+src\s*=\s*["']([^"']+)["']/);
+            if (jpM && /^https?:/.test(jpM[1]) && /\.m3u8/.test(jpM[1])) {
+                return singlepush(jpM[1]);
+            }
+            return 'toast://天堂影视:未解析到播放地址';
+        } else if (srcurl.indexOf("135-cdn") != -1) {
             refreshX5WebView(srcurl);
             return "toast://请等待加载选集！";
         } else if (srcurl.indexOf("/share/") != -1) {

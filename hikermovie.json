@@ -50,10 +50,10 @@
                 },
                 {
                     "title": "天堂影视",
-                    "vodtype": "电影&电视剧&综艺&动漫&短剧&伦理片&AI漫剧",
-                    "vodhref": "1&2&3&4&19&20&49",
-                    "ico": "http://jingpinyugan.com/favicon.ico",
-                    "url": "http://jingpinyugan.com"
+                    "vodtype": "光影&剧集&剧情&番剧&AI漫剧",
+                    "vodhref": "1&2&3&4&5",
+                    "ico": "http://app.jingpinyugan.com/favicon.ico",
+                    "url": "http://app.jingpinyugan.com"
                 },
                 {
                     "title": "APP影院",

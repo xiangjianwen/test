@@ -68,6 +68,13 @@
                     "vodhref": "dianying&dianshiju&zongyi&dongman&duanju",
                     "ico": "http://www.gztrip169.com/favicon.ico",
                     "url": "http://www.gztrip169.com/"
+                },
+                {
+                    "title": "4567影视",
+                    "vodtype": "电影&电视剧&综艺&动漫&短剧",
+                    "vodhref": "1&2&3&4&5",
+                    "ico": "https://www.4567dyy.com/template/kankan/statics/img/logo.png",
+                    "url": "https://www.4567dyy.com"
                 }
             ]
         }

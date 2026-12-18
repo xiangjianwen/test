@@ -369,7 +369,7 @@ function hikhmerj() {
                     var url = spl + '/' + clsu[i] + '/page/fypage[firstPage=' + spl + '/' + clsu[i] + ']';
                 } else if (/auete|haozhansou|7xdy/.test(spl)) {
                     var url = spl + '/' + clsu[i] + '/indexfypage.html[firstPage=' + spl + '/' + clsu[i] + '/index.html]';
-                } else if (/1231d|smdyy|cokemv/.test(spl)) {
+                } else if (/1231d|smdyy|cokemv|4567dyy/.test(spl)) {
                     var url = spl + '/show/' + clsu[i] + '--------fypage---.html';
                 } else if (/oftens|wwys/.test(spl)) {
                     var url = spl + '/oftensshow/' + clsu[i] + '--------fypage---.html';
@@ -626,6 +626,8 @@ function hikhmerj() {
             var conts = [html];
         } else if (/jingpinyugan/.test(spl) && /video-grid/.test(html)) {
             var conts = pdfa(html, 'body&&.video-grid');
+        } else if (/4567dyy/.test(spl) && /stui-vodlist__box/.test(html)) {
+            var conts = pdfa(html, 'body&&.stui-vodlist:has(.stui-vodlist__box)');
         } else if (/czzzu|czys|cz01|czzy|magedn|subaibai/.test(spl)) {
             var conts = pdfa(html, 'body&&.bt_img');
         } else if (/mo-part-round/.test(html) && /mo-situ-name/.test(html)) {
@@ -693,6 +695,8 @@ function hikhmerj() {
             //主页片单列表
             if (/jingpinyugan/.test(spl) && /video-grid/.test(html)) {
                 var list = pdfa(conts[i], 'body&&.item');
+            } else if (/4567dyy/.test(spl) && /stui-vodlist__box/.test(html)) {
+                var list = pdfa(conts[i], 'body&&.stui-vodlist__box');
             } else if (/kunyu77|tyun77/.test(spl)) {
                 var list = conts[i].content;
             } else if (html.indexOf('mo-part-round') != -1) {
@@ -735,7 +739,9 @@ function hikhmerj() {
                 //图片
                 //log(list[j]);
                 try {
-                    if (/jingpinyugan/.test(spl)) {
+                    if (/4567dyy/.test(spl)) {
+                        var img = pdfh(list[j], '.stui-vodlist__thumb&&data-original||img&&data-original||img&&src');
+                    } else if (/jingpinyugan/.test(spl)) {
                         var img = pdfh(list[j], 'img&&src||data-src');
                     } else if (/auete|haozhansou|wwgz|nfyingshi/.test(spl)) {
                         var img = pdfh(list[j], 'img&&data-src||src||data-echo');
@@ -1091,7 +1097,9 @@ function clsrule() {
     } else {
         refreshX5WebView("");
         //取分类片单列表
-        if (/jingpinyugan/.test(MY_URL) && /video-grid/.test(html)) {
+        if (/4567dyy/.test(MY_URL) && /stui-vodlist__box/.test(html)) {
+            var list = pdfa(html, 'body&&.stui-vodlist__box');
+        } else if (/jingpinyugan/.test(MY_URL) && /video-grid/.test(html)) {
             var list = pdfa(html, 'body&&.item:has(.thumb)');
         } else if (/kunyu77|tyun77/.test(MY_URL)) {
             var list = JSON.parse(html).data.list;
@@ -1174,7 +1182,9 @@ function clsrule() {
         for (var i = 0; i < list.length; i++) {
             //图片
             try {
-                if (/nfyingshi/.test(MY_URL)) {
+                if (/4567dyy/.test(MY_URL)) {
+                    var img = pdfh(list[i], '.stui-vodlist__thumb&&data-original||img&&data-original||img&&src');
+                } else if (/nfyingshi/.test(MY_URL)) {
                     var img = pdfh(list[i], 'img:not(.ranking-number-svg)&&data-src||src');
                 } else if (/auete|haozhansou|wwgz|bdys|xlys|jingpinyugan/.test(MY_URL)) {
                     var img = pdfh(list[i], 'img&&src||data-echo');
@@ -1445,6 +1455,8 @@ function hiksearch() {
             url = url + '/search/' + spl[2] + '/fypage';
         } else if (/jingpinyugan/.test(url)) {
             url = url + '/search/-------------.html?wd=' + spl[2] + '&submit=';
+        } else if (/4567dyy/.test(url)) {
+            url = url + '/search/-------------.html?wd=' + spl[2];
         } else if (/appmovie/.test(url)) {
             url = url + '/index.php/vod/search/page/fypage/wd/' + spl[2] + '.html';
         } else if (/gztrip169|erica953/.test(url)) {
@@ -2046,7 +2058,9 @@ function ssjiex() {
 
                     //图片
                     try {
-                        if (/kunyu77|tyun77/.test(spl)) {
+                        if (/4567dyy/.test(spl)) {
+                            var img = pdfh(list[i], '.stui-vodlist__thumb&&data-original||img&&data-original||img&&src');
+                        } else if (/kunyu77|tyun77/.test(spl)) {
                             var img = list[i].videoCover;
                         } else if (/juhuang/.test(spl)) {
                             var img = list[i].vod_pic;
@@ -2716,6 +2730,9 @@ function omerj() {
         var tabs = pdfa(html, ".nav-tabs&&li");
     } else if (/nav-tabs/.test(html) && /#con_playlist/.test(html)) {
         var tabs = pdfa(html, "body&&.nav-tabs&&.gico");
+    } else if (/4567dyy/.test(omdomin) && /stui-content__playlist/.test(html)) {
+        var tabs = pdfa(html, 'body&&.stui-pannel-box:has(.stui-content__playlist)&&h3.title');
+        var conts = pdfa(html, 'body&&.stui-content__playlist');
     } else if (/stui-content__detail/.test(html) && /stui-content__playlist/.test(html)) {
         if(/data-toggle\=\"tab/.test(html)){
             var tabs = pdfa(html, ".nav-tabs&&li");
@@ -3599,6 +3616,27 @@ function omlazy() {
                 return singlepush(jpM[1]);
             }
             return 'toast://天堂影视:未解析到播放地址';
+        } else if (/4567dyy/.test(myurl)) {
+            //4567影视：播放页内嵌 var player_aaaa={...url:"m3u8直链"...}
+            var dyphtml = fetch(srcurl, {
+                headers: {
+                    "User-Agent": MOBILE_UA,
+                    "Referer": myurl
+                }
+            });
+            var dym = dyphtml.match(/var\s+player_[A-Za-z0-9]+\s*=\s*(\{[\s\S]*?\})\s*;?\s*<\/script>/);
+            if (!dym) return 'toast://4567影视:播放页解析失败';
+            var dydata = null;
+            try { dydata = JSON.parse(dym[1]); } catch (e) {}
+            if (!dydata) return 'toast://4567影视:播放数据解析失败';
+            var dyurl = dydata.url || '';
+            if (dydata.encrypt == 1) {
+                dyurl = unescape(dyurl);
+            } else if (dydata.encrypt == 2) {
+                dyurl = unescape(base64Decode(dyurl));
+            }
+            if (/^https?:/.test(dyurl)) return singlepush(dyurl + '#isVideo=true#');
+            return 'toast://4567影视:未获取到播放地址';
         } else if (srcurl.indexOf("135-cdn") != -1) {
             refreshX5WebView(srcurl);
             return "toast://请等待加载选集！";

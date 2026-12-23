@@ -77,6 +77,18 @@
                     "url": "https://www.4567dyy.com"
                 }
             ]
+        },
+        {
+            "type": "热榜",
+            "list": [
+                {
+                    "title": "今日热榜",
+                    "vodtype": "全部&知乎&微博&抖音&百度&哔哩哔哩&豆瓣&贴吧&知乎日报&36氪&爱范儿",
+                    "vodhref": "all&zhihu&weibo&douyin&baidu&bilibili&douban-media&baidu-tieba&zhihu-daily&36kr&ifanr",
+                    "ico": "https://rebang.today/favicon.ico",
+                    "url": "https://rebang.today"
+                }
+            ]
         }
     ],
     "uplink": ""

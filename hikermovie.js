@@ -427,6 +427,9 @@ function hikhmerj() {
                     var url = spl + '/index.php/vod/type/id/' + clsu[i] + '/page/fypage.html[firstPage=' + spl + '/index.php/vod/type/id/' + clsu[i] + '.html]';
                 } else if (/gztrip169|erica953/.test(spl)) {
                     var url = spl + '/68list/' + clsu[i] + '-fypage.html[firstPage=' + spl + '/68list/' + clsu[i] + '.html]';
+                } else if (/rebang\.today/.test(spl)) {
+                    //今日热榜：全部走首页，其他走 ?tab=平台key
+                    var url = clsu[i] == 'all' ? spl : spl + '/?tab=' + clsu[i];
                 }
 
                 //显示分类
@@ -616,7 +619,10 @@ function hikhmerj() {
         };
         //setError(html);
         //首页推荐开始,取首页推荐列表
-        if (/kunyu77|tyun77/.test(spl)) {
+        if (/rebang\.today/.test(spl)) {
+            //今日热榜首页只在分类按钮里展示，列表由 clsrule 解析
+            var conts = [];
+        } else if (/kunyu77|tyun77/.test(spl)) {
             var conts = JSON.parse(html).data.block;
         } else if (/class\=\"v_list/.test(html)) {
             var conts = pdfa(html, 'body&&.v_list');
@@ -977,6 +983,36 @@ function clsrule() {
     };
     //setError(html);
 
+    //今日热榜(rebang.today)：SSR 卡片，原生解析，点击直接开原文
+    if (/rebang\.today/.test(MY_URL)) {
+        var rbres = {};
+        var rbd = [];
+        var cleanTxt = function (s) {
+            return s.replace(/<[^>]+>/g, '')
+                .replace(/&amp;/g, '&').replace(/&#39;/g, "'").replace(/&quot;/g, '"')
+                .replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/^\s+|\s+$/g, '');
+        };
+        var rbcards = html.match(/<article[^>]*data-latest-list-item-key[\s\S]*?<\/article>/g) || [];
+        for (var ri = 0; ri < rbcards.length; ri++) {
+            var rc = rbcards[ri];
+            var rtag = rc.match(/<a\b[^>]*text-list-title-foreground[^>]*>/);
+            if (!rtag) continue;
+            var rhm = rtag[0].match(/href="([^"]+)"/);
+            if (!rhm) continue;
+            var rrest = rc.slice(rc.indexOf(rtag[0]) + rtag[0].length);
+            var rtitle = cleanTxt(rrest.split('</a>')[0]);
+            if (!rtitle) continue;
+            var rhot = rc.match(/>([^<>]{1,14}热度)</);
+            rbd.push({
+                title: (ri + 1) + '. ' + rtitle + (rhot ? '  ' + rhot[1] : ''),
+                url: rhm[1],
+                col_type: 'text_1'
+            });
+        }
+        rbres.data = rbd;
+        setResult(rbres);
+        return;
+    }
     var spl = MY_URL.match(/([\S]*?:\/\/[\S]*?)\//)[1];
     if (html.indexOf('人机身份验证，请完成以下操作') > -1 || html.indexOf('人机识别，请稍等') > -1) {
         eval(getItem('huadong').replace(/refre/g, spl));
